@@ -146,6 +146,9 @@ app.add_middleware(
 
 
 app.include_router(v2_router)
+from app.handlers.sync_sports import router as cron_router
+app.include_router(cron_router)
+
 for exc in ERROR_TYPES:
     app.add_exception_handler(exc, error_handler)
 
